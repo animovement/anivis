@@ -10,8 +10,8 @@
 #'
 #' The interval counts are reconstructed from the compact gap table in the check
 #' object (no per-frame data needed). Missing uses the imputeTS indianred,
-#' present the imputeTS steelblue, with the two named in the coloured subtitle
-#' (so no legend is needed). Styling is [theme_imputets()]. The plot is built
+#' present the imputeTS steelblue, with the two named in the legend. Styling is
+#' [theme_imputets()]. The plot is built
 #' from an intermediate frame of class `anivis_check_na_timing_data` produced by
 #' [as_plot_data()] — the staging step that mirrors `data_plot()` in \pkg{see}.
 #'
@@ -89,14 +89,18 @@ plot.anivis_check_na_timing <- function(
       colour = "white",
       linewidth = 0.5
     ) +
-    ggplot2::scale_fill_manual(values = fills, guide = "none") +
+    ggplot2::scale_fill_manual(
+      values = fills,
+      breaks = c("missing", "present"),
+      labels = c(missing = "NA", present = "non-NA")
+    ) +
     ggplot2::scale_x_continuous(expand = c(0, 0), labels = x_labels) +
     y_scale +
     ggplot2::labs(
       x = paste0("Time Lapse (Interval Size: ", interval_size, ")"),
       y = y_lab,
       title = "Missing Values per Interval",
-      subtitle = "Amount of {.na NA} and {.nona non-NA} for successive intervals"
+      subtitle = "Amount of NA and non-NA for successive intervals"
     ) +
     theme_imputets(mode = mode) +
     ggplot2::theme(

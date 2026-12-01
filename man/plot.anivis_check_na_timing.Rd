@@ -41,8 +41,8 @@ dropouts. With more than one group, each gets its own stacked panel.
 \details{
 The interval counts are reconstructed from the compact gap table in the check
 object (no per-frame data needed). Missing uses the imputeTS indianred,
-present the imputeTS steelblue, with the two named in the coloured subtitle
-(so no legend is needed). Styling is \code{\link[=theme_imputets]{theme_imputets()}}. The plot is built
+present the imputeTS steelblue, with the two named in the legend. Styling is
+\code{\link[=theme_imputets]{theme_imputets()}}. The plot is built
 from an intermediate frame of class \code{anivis_check_na_timing_data} produced by
 \code{\link[=as_plot_data]{as_plot_data()}} — the staging step that mirrors \code{data_plot()} in \pkg{see}.
 }

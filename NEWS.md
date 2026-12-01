@@ -14,7 +14,11 @@
 
 * Functions now carry a lifecycle stage (animovement/.github#46), and unlabelled means stable. `plot()` on an anipoint (`plot.anipoint()`) is labelled experimental: it draws the trajectory alone today, and what it shows may change without a deprecation cycle, for example to add speed and course traces beneath the path (#9). Call `plot_trajectory()` directly when you need exactly that plot. Every other function is stable, and changes only through a deprecation cycle.
 
+* `theme_imputets()` draws the plot subtitle as plain text rather than markdown, and marquee is no longer a dependency (#66). `plot()` on a `check_na_timing()` result names its colours in a legend instead of in the subtitle. A subtitle of your own that uses marquee markup with `theme_imputets()` is now shown as written; add `theme(plot.subtitle = marquee::element_marquee())` to keep it formatted.
+
 ## Fixed
+
+* Check plots work with S7 1.0.0 (#66). `plot()` on a `check_confidence()`, `check_na_timing()`, `check_na_gapsize()` or `check_segment_length()` result failed with `` `_parent` must be an instance of <ggplot2::element_text> ``, an incompatibility between marquee 1.3.0 and S7 1.0.0.
 
 * `plot_trajectory()`, `plot_timeseries()` and `plot()` read the positions and time from the columns the frame declares for them (#37), so the axes and the index no longer have to be called `x`, `y` and `time`. A frame with renamed axes failed with ``Column `x` not found``, and one with a renamed index with `argument 2 is not a vector`. The axes are still labelled by role, as `x (mm)`, and frames using the standard names plot exactly as before.
 
