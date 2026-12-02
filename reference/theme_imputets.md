@@ -9,9 +9,7 @@ tuned for the diagnostic check plots
 styled after the imputeTS package figures. Compared with
 [`theme_animovement()`](https://animovement.dev/anivis/reference/theme_animovement.md)
 it uses a larger base size, places the title directly above the panel
-(not over the axis), renders the subtitle as markdown via marquee — so
-words like NA / non-NA can be coloured inline with the `.na` / `.nona`
-classes — and puts the legend at the bottom.
+(not over the axis) and puts the legend at the bottom.
 
 ## Usage
 

@@ -62,7 +62,27 @@
   directly when you need exactly that plot. Every other function is
   stable, and changes only through a deprecation cycle.
 
+- [`theme_imputets()`](https://animovement.dev/anivis/reference/theme_imputets.md)
+  draws the plot subtitle as plain text rather than markdown, and
+  marquee is no longer a dependency
+  ([\#66](https://github.com/animovement/anivis/issues/66)).
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) on a
+  `check_na_timing()` result names its colours in a legend instead of in
+  the subtitle. A subtitle of your own that uses marquee markup with
+  [`theme_imputets()`](https://animovement.dev/anivis/reference/theme_imputets.md)
+  is now shown as written; add
+  `theme(plot.subtitle = marquee::element_marquee())` to keep it
+  formatted.
+
 ### Fixed
+
+- Check plots work with S7 1.0.0
+  ([\#66](https://github.com/animovement/anivis/issues/66)).
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) on a
+  `check_confidence()`, `check_na_timing()`, `check_na_gapsize()` or
+  `check_segment_length()` result failed with
+  `` `_parent` must be an instance of <ggplot2::element_text> ``, an
+  incompatibility between marquee 1.3.0 and S7 1.0.0.
 
 - [`plot_trajectory()`](https://animovement.dev/anivis/reference/plot_trajectory.md),
   [`plot_timeseries()`](https://animovement.dev/anivis/reference/plot_timeseries.md)

@@ -56,7 +56,7 @@ A ggplot object.
 The interval counts are reconstructed from the compact gap table in the
 check object (no per-frame data needed). Missing uses the imputeTS
 indianred, present the imputeTS steelblue, with the two named in the
-coloured subtitle (so no legend is needed). Styling is
+legend. Styling is
 [`theme_imputets()`](https://animovement.dev/anivis/reference/theme_imputets.md).
 The plot is built from an intermediate frame of class
 `anivis_check_na_timing_data` produced by
