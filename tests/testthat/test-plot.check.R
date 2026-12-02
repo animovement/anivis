@@ -78,6 +78,13 @@ test_that("plot.check_na_timing draws one geom_col layer", {
   expect_true("GeomCol" %in% geoms)
 })
 
+test_that("plot.check_na_timing explains its colours in a legend", {
+  p <- plot(make_check_na_timing(af_na_single()))
+  fill <- ggplot2::ggplot_build(p)$plot$scales$get_scales("fill")
+  expect_equal(as.character(fill$get_labels()), c("NA", "non-NA"))
+  expect_false(grepl("{", p$labels$subtitle, fixed = TRUE))
+})
+
 test_that("plot.check_na_timing measure switches the y label", {
   expect_equal(
     plot(make_check_na_timing(af_na_single()), measure = "percent")$labels$y,

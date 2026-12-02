@@ -19,10 +19,8 @@ A larger-font variant of \code{\link[=theme_animovement]{theme_animovement()}} t
 plots (\code{\link[=plot.anivis_check_na_timing]{plot.anivis_check_na_timing()}}, \code{\link[=plot.anivis_check_na_gapsize]{plot.anivis_check_na_gapsize()}},
 \code{\link[=plot.anivis_check_confidence]{plot.anivis_check_confidence()}}), styled after the imputeTS package figures.
 Compared with \code{\link[=theme_animovement]{theme_animovement()}} it uses a larger base size,
-places the title directly above the panel (not over the axis), renders the
-subtitle as markdown via \pkg{marquee} — so words like NA / non-NA can be
-coloured inline with the \code{.na} / \code{.nona} classes — and puts the legend at the
-bottom.
+places the title directly above the panel (not over the axis) and puts the
+legend at the bottom.
 }
 \examples{
 library(ggplot2)
